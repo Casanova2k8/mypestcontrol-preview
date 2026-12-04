@@ -3,9 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Pest Control.Com Ltd</title>
+  <title>Pest Control in Portmore, St. Catherine | My Pest Control.Com Ltd</title>
   <meta name="description" content="Residential and commercial pest control, eco-friendly removal by licensed professionals, and mould prevention and control.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="My Pest Control.Com Ltd">
+  <meta property="og:title" content="Pest Control in Portmore, St. Catherine | My Pest Control.Com Ltd">
+  <meta property="og:description" content="Residential and commercial pest control, eco-friendly removal by licensed professionals, and mould prevention and control.">
+  <meta property="og:url" content="https://mypestcontrolja.com/">
+  <meta property="og:image" content="https://mypestcontrolja.com/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="My Pest Control.Com Ltd: pest control for homes and businesses, +1 876-336-5466">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
@@ -43,37 +53,74 @@
         <div>
           <p class="tagline">Protecting your property, safeguarding your health.</p>
           <h1>Pest control for homes and businesses</h1>
-          <p>A certified pest control company in Portmore, St. Catherine. Our licensed professionals use Integrated Pest Management and eco-friendly, family-safe methods, following the guidelines of the Pesticides Control Authority.</p>
+          <p>A pest control company in Portmore, St. Catherine, certified by the Public Procurement Commission (PPC). Our licensed professionals use Integrated Pest Management and eco-friendly, family-safe methods, following the guidelines of the Pesticides Control Authority (PCA).</p>
           <div class="hero-actions">
             <a class="button" href="contact.html">Request a visit</a>
-            <a class="button button-secondary" href="tel:+18766670126">Call +1 876-667-0126</a>
+            <a class="button button-secondary" href="tel:+18763365466">Call +1 876-336-5466</a>
           </div>
         </div>
-        <figure class="scan" role="img" aria-label="A photo of a house being scanned, with markers for termites in the roof, mould on a damp wall, ants and roaches by the entrance, and rodents at the foundation">
-          <img src="images/house.webp" alt="" width="1200" height="874">
-          <div class="scan-line"></div>
-          <span class="marker m1" style="left: 31%; top: 33%;"><span class="label">Termites</span></span>
-          <span class="marker m2 label-left" style="left: 87%; top: 40%;"><span class="label">Mould</span></span>
-          <span class="marker m3" style="left: 56%; top: 74%;"><span class="label">Ants and roaches</span></span>
-          <span class="marker m4" style="left: 22%; top: 86%;"><span class="label">Rodents</span></span>
-        </figure>
+        <div class="scan-wrap">
+          <figure class="scan">
+            <img src="images/house.webp" alt="A green house with a carport in a Jamaican neighbourhood being scanned for pests" width="1376" height="768">
+            <div class="scan-line"></div>
+            <button type="button" class="marker m1" style="left: 27.4%; top: 22.8%;" aria-controls="info-bees" aria-expanded="false"><span class="label">Bees and wasps</span></button>
+            <button type="button" class="marker m2" style="left: 46.9%; top: 36.2%;" aria-controls="info-termites" aria-expanded="false"><span class="label">Termites</span></button>
+            <button type="button" class="marker m3" style="left: 16%; top: 45.6%;" aria-controls="info-mould" aria-expanded="false"><span class="label">Mould</span></button>
+            <button type="button" class="marker m4 label-left" style="left: 47.8%; top: 62.8%;" aria-controls="info-roaches" aria-expanded="false"><span class="label">Roaches</span></button>
+            <button type="button" class="marker m5" style="left: 51.1%; top: 78.1%;" aria-controls="info-ants" aria-expanded="false"><span class="label">Ants</span></button>
+            <button type="button" class="marker m6" style="left: 63.1%; top: 58.9%;" aria-controls="info-rodents" aria-expanded="false"><span class="label">Rodents</span></button>
+          </figure>
+          <div class="pest-info" aria-live="polite">
+            <p id="info-hint">Press a red dot to see how each pest affects homes in Jamaica.</p>
+            <div id="info-bees" hidden>
+              <h2>Bees and wasps</h2>
+              <p>Wasps, known locally as Jack Spaniards, build paper nests in trees, under eaves and on window grills. Bee colonies can move into roofs and wall spaces, where the honeycomb stains ceilings and attracts other pests. We remove nests safely.</p>
+              <p class="impact"><strong>Impact:</strong> stings are painful and can cause a dangerous allergic reaction, and a disturbed nest can attack in numbers.</p>
+            </div>
+            <div id="info-termites" hidden>
+              <h2>Termites ("duck ants")</h2>
+              <p>Jamaica's warm, humid weather lets termites feed all year. They hollow out roof timbers, door frames and furniture from the inside, and some build nests on walls and trees. Winged termites swarming around lights after rain are an early warning.</p>
+              <p class="impact"><strong>Impact:</strong> weakened roof timbers are more likely to fail in hurricane winds, and repairs are costly.</p>
+            </div>
+            <div id="info-mould" hidden>
+              <h2>Mould</h2>
+              <p>High humidity and two rainy seasons, May to June and September to November, keep walls, ceilings and closets damp. Roof leaks and flooding after storms and hurricanes make it worse. Mould stains paint and rots wood.</p>
+              <p class="impact"><strong>Impact:</strong> the World Health Organization links damp and mould to asthma, allergies and breathing problems.</p>
+            </div>
+            <div id="info-roaches" hidden>
+              <h2>Roaches</h2>
+              <p>Roaches thrive in Jamaica's heat. They breed in drains, gullies and sewers, come in through pipes and gaps under doors, and crawl over food and counters at night.</p>
+              <p class="impact"><strong>Impact:</strong> they spread germs that cause food poisoning and diarrhoea, and their droppings can trigger asthma, especially in children.</p>
+            </div>
+            <div id="info-ants" hidden>
+              <h2>Ants</h2>
+              <p>Ants are active all year in Jamaica's warm weather and move indoors in large numbers when heavy rain floods their nests. They follow trails to sugar, grease and pet food.</p>
+              <p class="impact"><strong>Impact:</strong> they contaminate food, and fire ants give painful stings that can blister.</p>
+            </div>
+            <div id="info-rodents" hidden>
+              <h2>Rodents</h2>
+              <p>Rats gnaw through wiring, ceiling boards and stored food, creating a fire risk.</p>
+              <p class="impact"><strong>Impact:</strong> their urine spreads leptospirosis, which rises in Jamaica after heavy rain and flooding.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <div class="tape" aria-hidden="true">
       <div class="tape-track">
-        <span>Termites</span><span>Ants</span><span>Roaches</span><span>Rodents</span><span>Mould</span>
-        <span>Termites</span><span>Ants</span><span>Roaches</span><span>Rodents</span><span>Mould</span>
-        <span>Termites</span><span>Ants</span><span>Roaches</span><span>Rodents</span><span>Mould</span>
-        <span>Termites</span><span>Ants</span><span>Roaches</span><span>Rodents</span><span>Mould</span>
+        <span>Termites</span><span>Ants</span><span>Roaches</span><span>Rodents</span><span>Mould</span><span>Bees and wasps</span>
+        <span>Termites</span><span>Ants</span><span>Roaches</span><span>Rodents</span><span>Mould</span><span>Bees and wasps</span>
+        <span>Termites</span><span>Ants</span><span>Roaches</span><span>Rodents</span><span>Mould</span><span>Bees and wasps</span>
+        <span>Termites</span><span>Ants</span><span>Roaches</span><span>Rodents</span><span>Mould</span><span>Bees and wasps</span>
       </div>
     </div>
 
     <section class="stats" aria-label="Key facts">
       <div class="wrap">
         <dl class="stat-grid">
-          <div><dt>Experience in pest control since</dt><dd>1985</dd></div>
-          <div><dt>In business since</dt><dd>2017</dd></div>
+          <div><dt>Our CEO's years in pest control</dt><dd>40+</dd></div>
+          <div><dt>Free inspections in</dt><dd class="stat-text">Kingston, St. Andrew and St. Catherine</dd></div>
           <div><dt>PCA inspections</dt><dd>Yearly</dd></div>
         </dl>
       </div>
@@ -139,7 +186,7 @@
         </div>
         <div class="hero-actions">
           <a class="button" href="contact.html">Request a visit</a>
-          <a class="button button-secondary" href="tel:+18766670126">Call +1 876-667-0126</a>
+          <a class="button button-secondary" href="tel:+18763365466">Call +1 876-336-5466</a>
         </div>
       </div>
     </section>
@@ -148,10 +195,13 @@
     <div class="wrap">
       <p>My Pest Control.Com Ltd</p>
       <p>Monday to Friday, 8:30 am to 4:30 pm</p>
+      <p>Phone and WhatsApp: <a href="tel:+18763365466">+1 876-336-5466</a></p>
+      <p>Lot 10A Portmore Town Centre, Portmore, St. Catherine (<a href="https://www.google.com/maps/search/?api=1&amp;query=My+Pest+Control.Com+Ltd+Lot+10A+Portmore+Town+Centre+St.+Catherine+Jamaica" target="_blank" rel="noopener">view on Google Maps</a>)</p>
       <p class="credit">Rat 3D model: <a href="https://sketchfab.com/3d-models/black-rat-free-download-3db3acb4140d4de8bd62a171212bad9c" target="_blank" rel="noopener">Black Rat (Free download)</a> by <a href="https://sketchfab.com/Nestaeric" target="_blank" rel="noopener">Nestaeric</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
     </div>
   </footer>
   <script src="script.js"></script>
   <script type="module" src="pest3d.js"></script>
+  <script src="house-markers.js"></script>
 </body>
 </html>

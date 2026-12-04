@@ -1,22 +1,23 @@
 const WHATSAPP_NUMBER = "18763365466";
+const EMAIL_ADDRESS = "mypestcontrol2000@yahoo.com";
 const MAX_SERVICES = 4;
 
 const form = document.getElementById("request-form");
 const formStatus = document.getElementById("form-status");
+const emailButton = document.getElementById("email-button");
 const serviceSelect = document.getElementById("service-type");
 const chosenList = document.getElementById("chosen-services");
 const chosenServices = [];
+const propertySelect = document.getElementById("property-type");
+const bedroomsField = document.getElementById("bedrooms-field");
+const bedroomsSelect = document.getElementById("bedrooms");
 
-/** Fill the Service type dropdown with one option per line of servicetype.md. */
-async function loadServiceTypes() {
-  const response = await fetch("servicetype.md");
-  const text = await response.text();
-  for (const line of text.split("\n")) {
-    if (line.trim()) {
-      serviceSelect.add(new Option(line.trim()));
-    }
-  }
-}
+/** Show the bedrooms question only for residential properties. */
+propertySelect.addEventListener("change", () => {
+  const isResidential = propertySelect.value === "Residential";
+  bedroomsField.hidden = !isResidential;
+  bedroomsSelect.disabled = !isResidential;
+});
 
 /** Redraw the chosen services and update the dropdown to match. */
 function showChosenServices() {
@@ -59,8 +60,30 @@ function buildMessage(fields) {
     `Phone: ${fields.get("phone")}`,
     `Address: ${fields.get("street")}, ${fields.get("city")}, ${fields.get("parish")}`,
     `Property type: ${fields.get("property-type")}`,
+    fields.has("bedrooms") && `Bedrooms: ${fields.get("bedrooms")}`,
     `Service type(s): ${chosenServices.join(", ")}`,
-  ].join("\n");
+    optionalLine("Details", fields.get("details")),
+    optionalLine("Preferred day or time", fields.get("preferred-time")),
+  ].filter((line) => line !== false).join("\n");
+}
+
+/** A "Label: value" line, or false when the optional field was left empty. */
+function optionalLine(label, value) {
+  return value.trim() !== "" && `${label}: ${value.trim()}`;
+}
+
+/** Tell the visitor what to do next, with a backup link in case WhatsApp did not open. */
+function showSentStatus(url) {
+  const backup = document.createElement("a");
+  backup.href = url;
+  backup.target = "_blank";
+  backup.rel = "noopener";
+  backup.textContent = "open WhatsApp here";
+  formStatus.replaceChildren(
+    "WhatsApp should now open with your request ready. Press send in WhatsApp to finish. If it did not open, ",
+    backup,
+    ".",
+  );
 }
 
 form.addEventListener("submit", (event) => {
@@ -68,8 +91,17 @@ form.addEventListener("submit", (event) => {
   const message = buildMessage(new FormData(form));
   const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   window.open(url, "_blank", "noopener");
-  formStatus.textContent = "WhatsApp has opened with your request. Press send in WhatsApp to finish.";
+  showSentStatus(url);
 });
 
-loadServiceTypes();
+/** Send the same request by email, for visitors without WhatsApp. */
+emailButton.addEventListener("click", () => {
+  if (!form.reportValidity()) {
+    return;
+  }
+  const body = buildMessage(new FormData(form));
+  location.href = `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent("Request a visit")}&body=${encodeURIComponent(body)}`;
+  formStatus.textContent = "Your email app should now open with your request ready. Press send in your email app to finish.";
+});
+
 showChosenServices();
