@@ -948,6 +948,65 @@ footer p {
   color: inherit;
 }
 
+.model-credit {
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+.made-by {
+  margin-top: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.made-by a {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.made-by a:hover {
+  text-decoration: underline;
+}
+
+.made-by img {
+  width: 52px;
+  height: 52px;
+}
+
+@media (min-width: 56rem) {
+  .made-by {
+    font-size: 1rem;
+  }
+
+  .made-by a {
+    flex-direction: row;
+    gap: 0.75rem;
+  }
+
+  .made-by img {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+.made-by .logo-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .made-by .logo-light { display: none; }
+  :root:not([data-theme="light"]) .made-by .logo-dark { display: inline; }
+}
+
+:root[data-theme="dark"] .made-by .logo-light { display: none; }
+:root[data-theme="dark"] .made-by .logo-dark { display: inline; }
+
 @media (prefers-reduced-motion: reduce) {
   .pest-stage,
   #motion-toggle { display: none; }
