@@ -1,43 +1,23 @@
 :root {
-  --bg: #ffffff;
-  --surface: #f2f3f5;
-  --text: #000000;
-  --muted: #5b6270;
-  --line: #d9dce1;
-  --red: #d90a0a;
-  --on-red: #ffffff;
+  --bg: light-dark(#ffffff, #000000);
+  --surface: light-dark(#f2f3f5, #15171b);
+  --text: light-dark(#000000, #ffffff);
+  --muted: light-dark(#5b6270, #a9afba);
+  --line: light-dark(#d9dce1, #2a2d33);
+  --red: light-dark(#d90a0a, #ff3b30);
+  --on-red: light-dark(#ffffff, #000000);
   --panel: #000000;
   --panel-text: #ffffff;
   --panel-muted: #a9afba;
   --panel-red: #ff3b30;
   --brand-red: #d90a0a;
   --font: "Archivo", system-ui, sans-serif;
-  color-scheme: light;
+  color-scheme: light dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #000000;
-    --surface: #15171b;
-    --text: #ffffff;
-    --muted: #a9afba;
-    --line: #2a2d33;
-    --red: #ff3b30;
-    --on-red: #000000;
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #000000;
-  --surface: #15171b;
-  --text: #ffffff;
-  --muted: #a9afba;
-  --line: #2a2d33;
-  --red: #ff3b30;
-  --on-red: #000000;
-  color-scheme: dark;
-}
+/* The dark mode button overrides the device setting. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 * {
   box-sizing: border-box;
@@ -454,7 +434,7 @@ h3 {
   list-style: none;
 }
 
-.item-grid li {
+.item-grid > li {
   padding-top: 1.25rem;
   border-top: 2px solid var(--text);
 }
@@ -620,6 +600,27 @@ main {
 .item-grid p {
   margin: 0.6rem 0 0;
   color: var(--muted);
+}
+
+/* Tips page */
+
+.tips-source {
+  margin: -0.5rem 0 1.5rem;
+  color: var(--muted);
+}
+
+.tips-list {
+  margin: 0.6rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--muted);
+}
+
+.tips-list li + li {
+  margin-top: 0.5rem;
+}
+
+.tips-list a[href^="tel:"] {
+  white-space: nowrap;
 }
 
 .prose p {
