@@ -1,5 +1,5 @@
 /**
- * Photo carousel on the home page.
+ * Photo carousel, used on the home and Businesses pages.
  * Moves to the next photo every 5 seconds, pauses while the mouse is over it
  * or keyboard focus is on its buttons,
  * and pauses for 10 seconds after it is pressed. Never moves on its own for

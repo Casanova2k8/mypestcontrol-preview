@@ -1,5 +1,6 @@
 const WHATSAPP_NUMBER = "18763365466";
 const EMAIL_ADDRESS = "mypestcontrol2000@yahoo.com";
+const CC_ADDRESS = "mypestcontrol2000@gmail.com";
 const MAX_SERVICES = 4;
 
 const form = document.getElementById("request-form");
@@ -100,7 +101,7 @@ emailButton.addEventListener("click", () => {
     return;
   }
   const body = buildMessage(new FormData(form));
-  location.href = `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent("Request a visit")}&body=${encodeURIComponent(body)}`;
+  location.href = `mailto:${EMAIL_ADDRESS}?cc=${CC_ADDRESS}&subject=${encodeURIComponent("Request a visit")}&body=${encodeURIComponent(body)}`;
   formStatus.textContent = "Your email app should now open with your request ready. Press send in your email app to finish.";
 });
 
